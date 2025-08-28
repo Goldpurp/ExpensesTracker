@@ -1,0 +1,20 @@
+@{
+    ViewData["Title"] = "Create or Edit Expense";
+}
+
+@model ExpensesTracker.Models.Expense
+
+<div class="text-center">
+    <h1 class="display-4">Expenses </h1>
+    <form asp-action="CreateEditExpenseForm" asp-controller="Home">
+        <input hidden type="number" asp-for="Id" placeholder="0" class="form-control"/>
+
+        <label class="mt-4">Value $</label>
+        <input type="number" asp-for="Value" placeholder="0" class="form-control" step="0.01"/>
+
+        <label class="mt-4">Description</label>
+        <input type="text" asp-for="Description" placeholder="Enter description" class="form-control"/>
+
+        <button class="btn btn-primary mt-4" type="submit">Submit</button>
+    </form>
+</div>

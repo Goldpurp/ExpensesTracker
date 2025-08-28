@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Expenses Tracker";
+}
+
+@model List<Expense>
+
+<div class="text-center">
+    <h1 class="display-4">Expenses Overview</h1>
+     <br />
+    <hr />
+    <h3>Total Value Expenses is $@ViewBag.TotalValue</h3>
+    <br />
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Value ($)</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+       <tbody>
+        @foreach( var expense in Model){
+            <tr>
+                <td>
+                    @expense.Id
+                </td>
+                <td>
+                    @expense.Value
+                </td>
+                <td>
+                    @expense.Description
+                </td> 
+                
+                <td>
+                    <a class="btn" asp-action="CreateEditExpense" asp-route-id="@expense.Id" >Edit</a>
+            
+                    <a class="btn" asp-action="DeleteExpense" asp-route-id="@expense.Id" >Delete</a>
+                </td> 
+            </tr>
+        }
+       </tbody>
+    </table>
+</div>
